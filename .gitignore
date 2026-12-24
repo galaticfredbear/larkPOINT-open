@@ -1,0 +1,16 @@
+# Anything that can hold a key stays out of Git
+.dev.vars*
+.env*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+secrets*
+credentials*.json
+*.backup.sql
+backups/
+
+# Made on your computer
+node_modules
+.wrangler/
+.DS_Store

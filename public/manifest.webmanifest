@@ -1,0 +1,15 @@
+{
+  "name": "LarkPoint",
+  "short_name": "LarkPoint",
+  "description": "Free news in plain language: what happened, what remains unclear, and the sources.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101222",
+  "theme_color": "#111325",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

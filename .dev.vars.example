@@ -1,0 +1,28 @@
+# Copy this file to .dev.vars and fill in only what you use. Git ignores .dev.vars: never commit it.
+# On the live site, save each one as a secret instead: npx wrangler secret put NAME
+
+# The owner's sign-in. "node tools/admin.mjs --local" makes this one and writes it to .dev.vars for you.
+ADMIN_CREDENTIAL=
+# Where the admin codes go, and the Resend key that sends them (resend.com)
+ADMIN_EMAIL_TO=
+RESEND_API_KEY=
+
+# Optional: browser notifications (make the key on your own site's /setup page)
+VAPID_KEY=
+# Optional: posting to Bluesky (an app password, never the account's main one)
+BLUESKY_APP_PASSWORD=
+# Optional: YouTube's Made for Kids check for the videos in Flybys
+YOUTUBE_API_KEY=
+# Optional: monthly supporters through Ko-fi (the token on Ko-fi's Webhooks page)
+KOFI_VERIFICATION_TOKEN=
+# Optional: posting to Discord, one webhook address per channel
+DISCORD_WEBHOOK_HEADLINES=
+DISCORD_WEBHOOK_BREAKING=
+DISCORD_WEBHOOK_CORRECTIONS=
+DISCORD_WEBHOOK_CALIFORNIA=
+DISCORD_WEBHOOK_US_WORLD=
+DISCORD_WEBHOOK_TECH_AI=
+DISCORD_WEBHOOK_SPACE=
+DISCORD_WEBHOOK_GAMING=
+DISCORD_WEBHOOK_SPORTS=
+DISCORD_WEBHOOK_WEATHER=

@@ -1,0 +1,24 @@
+// LarkPoint share images: a separate Worker that draws each story's link-preview picture (/og/story/<id>.png).
+// "npm run deploy -- --extras" deploys it together with the website. Details: README.md here.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "larkpoint-cards",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // It answers only on the site's own address, for paths under /og/. Add your domain, for example:
+  // "routes": [{"pattern": "example.com/og/*", "zone_name": "example.com"}],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {"enabled": true},
+  // Cache Shield (Dec 19, 2026): Workers Cache. Cloudflare checks its cache before running this Worker and keeps each
+  // picture for as long as its Cache-Control says (src/index.js cardCacheControl), so a burst of link-preview bots asking
+  // for the same picture runs the Worker about once per hour instead of every time. Requests are billed the same either
+  // way; cache hits use no CPU time and no database reads. To turn it off: set "enabled" to false (or remove these lines).
+  "cache": {"enabled": true},
+  // The website's database, read-only in practice: it only reads a public story's title and tag, and Year in Feathers'
+  // kept numbers (app_state "year:2026", which the website counts).
+  "d1_databases": [{"binding": "DB", "database_name": "larkpoint-db"}],
+  // The two fonts are bundled as raw bytes.
+  "rules": [{"type": "Data", "globs": ["**/*.ttf"], "fallthrough": true}]
+}

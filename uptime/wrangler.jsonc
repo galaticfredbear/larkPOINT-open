@@ -1,0 +1,25 @@
+// LarkPoint uptime check: a separate Worker that opens the site every 5 minutes and emails the owner when it's down.
+// "npm run deploy -- --extras" deploys it together with the website. Setup and details: README.md here.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "larkpoint-uptime",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  // global_fetch_strictly_public: the site is another Worker of the same Cloudflare account, which Cloudflare refuses
+  // (error 1042) unless the request goes out through the public internet like any reader's.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // No public address: it only runs on its schedule. Results show in LarkPoint → Review → Site health.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {"enabled": true},
+  // Response times, outages and which emails were sent. The website reads the same namespace (as UPTIME) for Review.
+  "kv_namespaces": [{"binding": "UPTIME"}],
+  // "service" is the website's name in ../wrangler.json: keep the two the same.
+  // Emails go out through the website's Worker (its OwnerAlert entrypoint, which only other Workers of this account can
+  // reach), using the website's RESEND_API_KEY and ADMIN_EMAIL_TO.
+  "services": [{"binding": "SITE", "service": "larkpoint", "entrypoint": "OwnerAlert"}],
+  // Every 5 minutes.
+  "triggers": {"crons": ["*/5 * * * *"]}
+  // Secrets (set outside this file): SITE_URL (the site's address). Optional: RESEND_API_KEY and ADMIN_EMAIL_TO here too,
+  // so alerts still go out if the website's Worker itself is broken.
+}

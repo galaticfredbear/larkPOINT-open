@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111325"><meta name="robots" content="noindex">
+<title>LarkPoint | Owner setup</title>
+<link rel="stylesheet" href="/style.css"><script type="module" src="/setup.js"></script>
+</head>
+<body>
+<header><div class="mast"><a class="brand" href="/" aria-label="LarkPoint home"><i class="bird" aria-hidden="true"></i>LarkPoint</a></div></header>
+<main id="main">
+<section class="article">
+  <span class="eyebrow">Owner setup · passwords and keys</span>
+  <h1 class="storytitle">Create your owner credential</h1>
+  <p class="deck">This page runs entirely in your browser. It cannot send anything anywhere: your passwords and the result stay on this device until you copy them.</p>
+
+  <section class="panel">
+    <h2>1. Choose your sign-in details</h2>
+    <p>Your <strong>main</strong> username and password are for normal reading. The <strong>admin</strong> password is a second, different password used with the email code. Passwords need 12–128 characters. Save all three in a password manager.</p>
+    <form class="form" id="setup">
+      <details id="keep">
+        <summary>Changing passwords on a site that's already set up? Keep your existing key</summary>
+        <p class="muted">Paste your current ADMIN_CREDENTIAL value. The new value keeps the same key and username, so every reader account keeps working, and all of your old owner sign-ins are signed out. Leave this empty for a brand-new setup.</p>
+        <label>Current ADMIN_CREDENTIAL value<textarea id="existing" rows="4" spellcheck="false" autocomplete="off"></textarea></label>
+      </details>
+      <label id="username-label">Main username<input id="username" type="text" required minlength="3" maxlength="32" pattern="[a-z0-9_\-]{3,32}" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <label>Main password<input id="main-pass" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+      <label>Confirm main password<input id="main-confirm" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+      <label>Admin password (different)<input id="admin-pass" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+      <label>Confirm admin password<input id="admin-confirm" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+      <button class="primary" type="submit" id="make">Create credential</button>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="panel" id="result" hidden>
+    <h2>2. Copy it into Cloudflare</h2>
+    <p>In the Cloudflare dashboard open <strong>Workers &amp; Pages → larkpoint → Settings → Variables and Secrets → Add</strong>. Choose type <strong>Secret</strong>, name it <code>ADMIN_CREDENTIAL</code>, paste the value below, and deploy.</p>
+    <p><strong>Keep a private copy</strong> in your password manager. It is the master key for every account on the site. Never paste it into a chat, email, or GitHub.</p>
+    <div class="form"><label>ADMIN_CREDENTIAL value<textarea id="output" rows="6" readonly spellcheck="false"></textarea></label></div>
+    <div class="actions"><button type="button" id="copy" class="primary">Copy value</button><button type="button" id="clear">Clear this page</button></div>
+    <p class="muted" id="copied" role="status"></p>
+  </section>
+
+  <section class="panel" id="push-panel">
+    <h2>Optional: notification key</h2>
+    <p>Readers can turn on browser notifications for new stories that match what they like (the bell next to the logo). That needs a signing key, kept as a Cloudflare secret. Create it here; it stays on this page until you copy it.</p>
+    <div class="actions"><button type="button" id="push-make" class="primary">Create notification key</button></div>
+    <div id="push-result" hidden>
+      <p>In the Cloudflare dashboard open <strong>Workers &amp; Pages → larkpoint → Settings → Variables and Secrets → Add</strong>. Choose type <strong>Secret</strong>, name it <code>VAPID_KEY</code>, paste the value below, and deploy. The bell appears on the site right after.</p>
+      <p>Never paste it into a chat, email, or GitHub. If you ever replace it, readers just turn notifications on again.</p>
+      <div class="form"><label>VAPID_KEY value<textarea id="push-output" rows="4" readonly spellcheck="false"></textarea></label></div>
+      <div class="actions"><button type="button" id="push-copy" class="primary">Copy value</button><button type="button" id="push-clear">Clear</button></div>
+      <p class="muted" id="push-copied" role="status"></p>
+    </div>
+  </section>
+</section>
+</main>
+</body></html>

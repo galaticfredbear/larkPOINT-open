@@ -1,0 +1,26 @@
+{
+  "name": "larkpoint",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "node tools/deploy.mjs",
+    "check": "wrangler deploy --dry-run",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "test": "node --test",
+    "a11y": "node tools/a11y.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "wrangler": "4.168.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.12.0",
+    "@cloudflare/playwright": "1.4.0",
+    "@resvg/resvg-wasm": "2.6.2",
+    "obscenity": "0.4.6"
+  },
+  "license": "MIT"
+}

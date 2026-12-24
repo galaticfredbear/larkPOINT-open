@@ -1,0 +1,94 @@
+{
+  "name": "larkpoint",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": false
+    },
+    "traces": {
+      "enabled": false
+    }
+  },
+  "keep_vars": true,
+  "version_metadata": {
+    "binding": "VERSION"
+  },
+  "vars": {
+    "SITE_HOST": "",
+    "INDEXNOW_KEY": "",
+    "BLUESKY_IDENTIFIER": ""
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/api/*",
+      "/",
+      "/index.html",
+      "/story/*",
+      "/tag/*",
+      "/brief",
+      "/privacy",
+      "/about",
+      "/corrections",
+      "/connections",
+      "/map",
+      "/map/",
+      "/history",
+      "/history/",
+      "/terms",
+      "/year/*",
+      "/us",
+      "/us/",
+      "/california",
+      "/california/*",
+      "/feed",
+      "/rss",
+      "/discord",
+      "/discord/",
+      "/og/*",
+      "/feed.xml",
+      "/robots.txt",
+      "/sitemap.xml",
+      "/news-sitemap.xml",
+      "/indexnow-key.txt",
+      "/google0000000000000000.html",
+      "/setup",
+      "/setup.html",
+      "/setup.js"
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "XPOST"
+    },
+    {
+      "binding": "UPTIME"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "larkpoint-db",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "41 11 * * *",
+      "*/20 * * * *",
+      "13 */3 * * *",
+      "* * * * *"
+    ]
+  }
+}

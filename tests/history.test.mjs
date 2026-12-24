@@ -125,3 +125,15 @@ test('all the moments together: every place, oldest first, no id twice', () => {
   assert.equal(new Set(MOMENTS.map(m => m.id)).size, MOMENTS.length);
 });
 
+// Europe and the UK (Dec 23, 2026): as complete as the USA, in the reader's languages, with pictures for most.
+test('Europe and the UK: enough moments, each in all three languages, and most with a picture that says what it shows', async () => {
+  const {TIMELINES} = await import('../history/all.js');
+  for (const country of ['europe', 'uk']) {
+    const moments = TIMELINES[country];
+    assert.ok(moments.length >= 20 && moments.length <= 35, `${country}: ${moments.length} moments`);
+    assert.deepEqual(moments.filter(m => HISTORY_LANGS.some(l => !m.tr?.[l]?.body)).map(m => m.id), [], `${country}: every one translated`);
+    const pictures = moments.filter(m => m.picture);
+    assert.ok(pictures.length >= 15, `${country}: ${pictures.length} pictures`);
+    for (const m of pictures) assert.ok(m.picture.alt.length > 20 && m.picture.credit && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(m.picture.page), m.id);
+  }
+});
